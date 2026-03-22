@@ -1,0 +1,60 @@
+import { Link } from "react-router-dom";
+import { useState } from "react";
+
+const Register = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    console.log("Registration submitted:", { name, email, password });
+  };
+
+  return (
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2>Join CICADA</h2>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="form-group">
+            <label>Full Name</label>
+            <input 
+              type="text" 
+              value={name} 
+              onChange={(e) => setName(e.target.value)} 
+              required 
+              placeholder="Enter your full name"
+            />
+          </div>
+          <div className="form-group">
+            <label>Email</label>
+            <input 
+              type="email" 
+              value={email} 
+              onChange={(e) => setEmail(e.target.value)} 
+              required 
+              placeholder="Enter your email"
+            />
+          </div>
+          <div className="form-group">
+            <label>Password</label>
+            <input 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)} 
+              required 
+              placeholder="Create a password"
+            />
+          </div>
+          <button type="submit" className="use-template-btn" style={{marginTop: "10px"}}>
+            Register
+          </button>
+        </form>
+        <p>Already have an account? <Link to="/login">Login here</Link></p>
+      </div>
+    </div>
+  );
+};
+
+export default Register;
