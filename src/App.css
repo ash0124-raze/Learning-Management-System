@@ -225,17 +225,16 @@
   padding: 0 20px;
 }
 
-/* Update this existing class to push the templates further down */
+
 .templates-section {
-  margin-top: 60px; /* Increased from 40px to push it down further */
+  margin-top: 60px; 
 }
 
-/* Ensure your grid looks like this for a perfect row */
 .template-grid {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap; /* Allows wrapping to a new line if screen is too small */
-  gap: 30px; /* Gives nice spacing between cards */
+  flex-wrap: wrap; 
+  gap: 30px; 
 }
 
 .template-card {

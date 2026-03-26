@@ -8,9 +8,9 @@ const Dashboard = () => {
       <aside className="dashboard-sidebar">
         <h3>Menu</h3>
         <ul>
-          <li ><Link to="/courses">All Courses</Link></li>
-          <li><a href="#">My Assignments</a></li>
-          <li><a href="#">Grades</a></li>
+          <li ><Link to="/Courses">All Courses</Link></li>
+          <li><Link to="/assignment">My Assignments</Link></li>
+          <li><Link to="/grades">Grades</Link></li>
           <li><a href="#">Settings</a></li>
         </ul>
       </aside>

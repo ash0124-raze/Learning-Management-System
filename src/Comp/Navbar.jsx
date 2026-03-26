@@ -3,7 +3,7 @@
  import { Link } from "react-router-dom";
 import {useState,useEffect} from "react";
 
-const Navbar = () => {
+const Navbar = ({}) => {
   const [navSearch,setNavSearch]= useState("");
    
   const handleSearchSubmit =(e) =>{
@@ -28,7 +28,7 @@ const Navbar = () => {
         <Link to="/courses" className="damm">Courses</Link>
         <Link to="/login" className="dammm">Login</Link>
         <Link to="/register" className="dammmm">Register</Link>
-        <Link to="/" className="damm">Cart🛒</Link>
+        <Link to="/cart" className="damm">Cart🛒</Link>
       </div></b>
      
         
