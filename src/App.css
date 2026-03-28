@@ -33,6 +33,7 @@
   color: tomato;
   text-decoration: none;
 }
+
 .nav-search {
   flex-grow: 1;
   display: flex;
@@ -140,10 +141,42 @@
   height:470px;
 }
 .grid{
-  background-color: aqua;
+  background-color: purple;
 }
-
-
+.miku3{
+  width: 150px;
+  height: 150px;
+}
+.miku4{
+   position: absolute;
+  width: 150px; 
+  left: 870px; 
+   animation:move-to-spot 1.5s forwards ease-in-out;
+  opacity: 1; 
+  z-index: -1; 
+  pointer-events: none; 
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+   
+}
+@keyframes move-to-spot {
+  0%{
+    transform: translate(0,0);
+  }
+  100%{
+    transform: translate(105px);
+  }
+}
+.hovertarget2:hover .miku4 {
+  left: -80px; 
+  opacity: 1;
+  transform: rotate(-5deg); 
+}
+.miku5{
+  position: absolute;
+  width: 100px;
+  left: 700px;
+  top: 400px;
+}
 .template-grid {
   display: flex;
   flex-direction: row;

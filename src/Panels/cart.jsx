@@ -54,7 +54,7 @@ const Cart = () => {
 };
 
 export default Cart;*/
-import { useState } from "react"; 
+/*import { useState } from "react"; 
 import { Link } from "react-router-dom"; 
 
 const Cart = () => {
@@ -131,6 +131,113 @@ const Cart = () => {
           </Link>
         </div>
       )}
+    </div>
+  );
+};
+
+export default Cart;*/
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+const Cart = () => {
+
+  const [cartItems, setCartItems] = useState([]);
+
+ 
+  useEffect(() => {
+    const storedCart = JSON.parse(localStorage.getItem("cart")) || [];
+    setCartItems(storedCart);
+  }, []);
+  const removeItem = (id) => {
+    const updatedCart = cartItems.filter(item => item.id !== id);
+    setCartItems(updatedCart);
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+  };
+
+
+  const handleBuy = () => {
+    alert("Purchase Successful 🎉");
+    localStorage.removeItem("cart");
+    setCartItems([]);
+  };
+
+  const total = cartItems.reduce((acc, item) => acc + item.price, 0);
+
+  return (
+    <div style={{
+      padding: "40px 20px",
+      maxWidth: "800px",
+      margin: "0 auto",
+      minHeight: "70vh"
+    }}>
+
+      <h2 style={{ marginBottom: "30px", fontSize: "2.5rem" }}>
+        🛒 Shopping Cart
+      </h2>
+
+      {cartItems.length > 0 ? (
+        <>
+          {cartItems.map(item => (
+            <div key={item.id} style={{
+              display: "flex",
+              justifyContent: "space-between",
+              padding: "20px",
+              marginBottom: "15px",
+              background: "rgba(0,0,0,0.3)",
+              borderRadius: "10px"
+            }}>
+              <div>
+                <h3>{item.title}</h3>
+                <p style={{ color: "lightgreen" }}>Rs{item.price}</p>
+              </div>
+
+              <button
+                onClick={() => removeItem(item.id)}
+                style={{
+                  background: "red",
+                  color: "white",
+                  border: "none",
+                  padding: "8px 15px",
+                  borderRadius: "5px",
+                  cursor: "pointer"
+                }}
+              >
+                Remove
+              </button>
+            </div>
+          ))}
+
+          <div style={{ textAlign: "right", marginTop: "20px" }}>
+            <strong>Total: Rs{total.toFixed(2)}</strong>
+          </div>
+
+          <div style={{ textAlign: "right", marginTop: "20px" }}>
+            <button
+              onClick={handleBuy}
+              style={{
+                padding: "15px 30px",
+                background: "#ea1394",
+                color: "white",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer"
+              }}
+            >
+              Buy Now 🚀
+            </button>
+          </div>
+        </>
+      ) : (
+        <div style={{ textAlign: "center", padding: "50px" }}>
+          <h3>Your cart is empty 🐧 </h3>
+          {/* <img className="miku5" src="src\assets\hatsune-miku.gif"></img> */}
+          <Link to="/courses" className="use-template-btn">
+            Browse Courses
+          </Link>
+        </div>
+        
+      )}
+
     </div>
   );
 };

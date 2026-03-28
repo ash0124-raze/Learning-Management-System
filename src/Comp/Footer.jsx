@@ -20,7 +20,7 @@ const Footer = () => {
           <h4>Quick Links</h4>
           <ul>
             <li><Link to="/courses">Browse Courses</Link></li>
-            <li><a href="#">Help Center & Support</a></li>
+            <li><Link to="/help&support">Help Center & Support</Link></li>
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Terms of Service</a></li>
           </ul>

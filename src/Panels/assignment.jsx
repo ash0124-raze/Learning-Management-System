@@ -46,9 +46,9 @@ import { Link } from "react-router-dom";
 const Assignments = () => {
   
   const [assignments, setAssignments] = useState([
-    { id: 1, title: "Introduction to React", dueDate: "2023-11-15", status: "Pending", submittedFile: null },
-    { id: 2, title: "Advanced CSS Techniques", dueDate: "2023-11-20", status: "Submitted", submittedFile: "flexbox_layout.pdf" },
-    { id: 3, title: "JavaScript Fundamentals", dueDate: "2023-11-25", status: "Pending", submittedFile: null },
+    { id: 1, title: "Introduction to React", dueDate: "2026-11-15", status: "Pending", submittedFile: null },
+    { id: 2, title: "Advanced CSS Techniques", dueDate: "2026-11-20", status: "Submitted", submittedFile: "Pikachu.pdf" },
+    { id: 3, title: "JavaScript Fundamentals", dueDate: "2026-11-25", status: "Pending", submittedFile: null },
   ]);
 
   const handleFileUpload = (id, event) => {
